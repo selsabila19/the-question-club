@@ -1,0 +1,422 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>C&amp;S — The Question Club</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;600&family=DM+Sans:ital,opsz,wght@0,9..40,400;0,9..40,500;0,9..40,600;1,9..40,400&family=Playfair+Display:ital,wght@0,400;0,500;0,600;1,400;1,500&display=swap"
+    rel="stylesheet"
+  />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="paper-grain" aria-hidden="true"></div>
+
+  <header class="site-header">
+    <div class="header-inner">
+      <button type="button" class="brand-btn" id="brandHomeBtn" aria-label="Go to The Question Club home">
+        <span class="brand-monogram">C&amp;S</span>
+        <span class="brand-divider" aria-hidden="true"></span>
+        <span class="brand-title">THE QUESTION CLUB</span>
+      </button>
+      <div class="header-tagline">
+        <span>a little space, just for us</span>
+        <span class="heart-icon" aria-hidden="true">♡</span>
+      </div>
+    </div>
+  </header>
+
+  <main id="app" class="app-container">
+    <!-- LOGIN SCREEN -->
+    <section id="loginScreen" class="screen" aria-labelledby="loginTitle">
+      <div class="login-card">
+        <div class="washi-tape" aria-hidden="true"></div>
+        <div class="pill-badge">
+          <span class="sparkle-mini" aria-hidden="true">✦</span>
+          <span>BOYFRIEND CHECK-IN</span>
+        </div>
+        <h1 id="loginTitle" class="login-title">
+          Hold on, <span class="hero-title-italic">handsome.</span>
+        </h1>
+        <p class="login-subtitle">
+          Before you unlock the club, we need to verify you're actually my boyfriend (and not a random admirer).
+        </p>
+
+        <form id="loginForm" class="login-form">
+          <div class="form-group">
+            <label for="bfName" class="form-label">Your name (or what I call you when I'm happy)</label>
+            <input type="text" id="bfName" class="form-input" placeholder="e.g. Babe, My Love, Handsome..." required />
+          </div>
+
+          <div class="form-group">
+            <label for="bfAnniversary" class="form-label">Did you love me from the first minute or the first day?</label>
+            <input type="text" id="bfAnniversary" class="form-input" placeholder="e.g. From the very first minute ♡" required />
+          </div>
+
+          <div class="form-group">
+            <label for="bfSnack" class="form-label">Emergency bribe snack if you get a low score</label>
+            <input type="text" id="bfSnack" class="form-input" placeholder="e.g. Iced coffee &amp; chocolate" required />
+          </div>
+
+          <label class="checkbox-row">
+            <input type="checkbox" id="bfPromise" required />
+            <span>Do not think too much — just answer with your heart ♡</span>
+          </label>
+
+          <button type="submit" class="primary-btn login-submit-btn">
+            Enter The Question Club ♡
+          </button>
+        </form>
+      </div>
+    </section>
+
+    <!-- HOME SCREEN -->
+    <section id="homeScreen" class="screen" aria-labelledby="heroTitle" hidden>
+      <div class="hero-section">
+        <div class="pill-badge">
+          <span class="sparkle-mini" aria-hidden="true">✦</span>
+          <span>MADE FOR YOU. ABOUT ME.</span>
+        </div>
+
+        <div class="hero-stage">
+          <!-- Left margin doodle -->
+          <div class="margin-doodle left-doodle" aria-hidden="true">
+            <svg class="doodle-star" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+              <path d="M12 2L14.4 9.6L22 12L14.4 14.4L12 22L9.6 14.4L2 12L9.6 9.6L12 2Z" />
+            </svg>
+            <p class="handwritten-note">less scrolling,<br />more knowing me.</p>
+            <svg class="doodle-arrow" viewBox="0 0 64 36" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round">
+              <path d="M6 8C18 28 40 28 56 16" />
+              <path d="M48 13L57 15.5L53.5 24" />
+            </svg>
+          </div>
+
+          <!-- Center hero typography -->
+          <div class="hero-center">
+            <h1 id="heroTitle" class="hero-title">
+              The Question<br />
+              <span class="hero-title-italic">Club</span>
+              <svg class="title-star" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true">
+                <path d="M12 2L14.4 9.6L22 12L14.4 14.4L12 22L9.6 14.4L2 12L9.6 9.6L12 2Z" />
+              </svg>
+            </h1>
+            <p class="hero-subtitle">How much do you really know about me?</p>
+            <p class="hero-description">
+              A few questions. A few surprises. A little closer to us.<br />
+              Pick a chapter and let your curiosity do the rest.
+            </p>
+          </div>
+
+          <!-- Right margin doodle -->
+          <div class="margin-doodle right-doodle" aria-hidden="true">
+            <div class="postage-stamp">
+              <div class="stamp-inner">
+                <span class="stamp-heart">♡</span>
+                <span class="stamp-text">JUST<br />YOU &amp; ME</span>
+              </div>
+            </div>
+            <p class="handwritten-note">no pressure.<br />just a little love.</p>
+          </div>
+        </div>
+
+        <div class="heart-divider" aria-hidden="true">
+          <span class="divider-line"></span>
+          <span class="divider-heart">♥</span>
+          <span class="divider-line"></span>
+        </div>
+      </div>
+
+      <!-- CHAPTERS GRID -->
+      <section class="chapters-section" aria-label="Quiz Chapters">
+        <div class="chapters-header">
+          <span class="section-kicker">PICK YOUR CHAPTER</span>
+          <span class="section-aside">Four little ways to get closer ↴</span>
+        </div>
+
+        <div class="chapters-grid" id="chaptersGrid">
+          <!-- Cards rendered by app.js -->
+        </div>
+      </section>
+
+      <!-- HIS SIDE OF THE STORY ENTRY -->
+      <section class="his-entry-wrapper" aria-label="His Side of the Story">
+        <div class="his-entry-card">
+          <div>
+            <span class="section-kicker">NEW SECTION · HIS JOURNAL</span>
+            <h2 class="his-entry-title">His Side of the Story</h2>
+            <p class="his-entry-subtitle">
+              "I know you want to know me. Here's a little more of who I am."
+            </p>
+          </div>
+          <button type="button" class="primary-btn" id="openHisSideBtn">
+            Let's discover you →
+          </button>
+        </div>
+      </section>
+
+      <!-- LOVE LETTER NOTE -->
+      <section class="love-note-wrapper" aria-label="A little note">
+        <div class="love-note-card">
+          <div class="washi-tape" aria-hidden="true"></div>
+          <div class="love-note-left">
+            <span class="love-note-heart" aria-hidden="true">♡</span>
+          </div>
+          <div class="love-note-body">
+            <h2 class="love-note-title">Not a test. A little love letter.</h2>
+            <p class="love-note-text">
+              You don't have to know every answer. That's the lovely part.<br />
+              It's about discovering the small things that make me, me.
+            </p>
+          </div>
+          <div class="love-note-signoff">
+            <span class="handwritten-signoff">with love, always</span>
+            <span class="signoff-heart" aria-hidden="true">♡</span>
+          </div>
+        </div>
+      </section>
+
+      <!-- HOW IT WORKS FOOTER -->
+      <footer class="home-footer">
+        <p class="footer-rule-label">THE ONLY RULE? BE CURIOUS.</p>
+        <div class="footer-steps">
+          <span class="footer-step"><em class="step-num">01</em> Pick a chapter</span>
+          <span class="step-arrow" aria-hidden="true">→</span>
+          <span class="footer-step"><em class="step-num">02</em> Take your best guess</span>
+          <span class="step-arrow" aria-hidden="true">→</span>
+          <span class="footer-step"><em class="step-num">03</em> Discover a little more</span>
+        </div>
+      </footer>
+    </section>
+
+    <!-- QUIZ SCREEN -->
+    <section id="quizScreen" class="screen" aria-live="polite" hidden>
+      <div class="quiz-topbar">
+        <button type="button" class="back-btn" id="backToHomeBtn">
+          <span aria-hidden="true">←</span> Back to chapters
+        </button>
+        <div class="quiz-chapter-pill" id="quizChapterPill">01 · GET TO KNOW ME</div>
+      </div>
+
+      <div class="progress-wrapper">
+        <div class="progress-meta">
+          <span id="progressLabel">Question 1 of 4</span>
+          <span id="scoreBadge" class="score-badge" hidden>Score: 0</span>
+        </div>
+        <div class="progress-track" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="25" id="progressBar">
+          <div class="progress-fill" id="progressFill"></div>
+        </div>
+      </div>
+
+      <article class="question-card" id="questionCard">
+        <div class="question-header">
+          <span class="question-kicker" id="questionKicker">THE LITTLE THINGS</span>
+          <h2 class="question-text" id="questionText">Question goes here?</h2>
+        </div>
+
+        <!-- Multiple choice / Would You Rather options -->
+        <div class="options-list" id="optionsList"></div>
+
+        <!-- Open-ended textarea for Deep Conversations -->
+        <div class="open-ended-box" id="openEndedBox" hidden>
+          <label for="openEndedInput" class="open-ended-label">Write your honest answer for me:</label>
+          <textarea
+            id="openEndedInput"
+            class="open-ended-textarea"
+            rows="5"
+            placeholder="Take your time... she'll read this later ♡"
+          ></textarea>
+          <div class="saved-indicator" id="savedIndicator" hidden>
+            <span aria-hidden="true">✓</span> Saved for her to read
+          </div>
+        </div>
+
+        <!-- Reveal panel -->
+        <div class="reveal-panel" id="revealPanel" hidden>
+          <div class="reveal-badge" id="revealBadge">HER ANSWER</div>
+          <p class="reveal-answer" id="revealAnswer"></p>
+          <p class="reveal-note" id="revealNote"></p>
+        </div>
+
+        <div class="question-actions">
+          <button type="button" class="primary-btn" id="primaryActionBtn" disabled>
+            Reveal Her Answer
+          </button>
+        </div>
+      </article>
+    </section>
+
+    <!-- RESULTS SCREEN -->
+    <section id="resultsScreen" class="screen" aria-live="polite" hidden>
+      <div class="results-card">
+        <div class="washi-tape" aria-hidden="true"></div>
+        <div class="results-badge" id="resultsBadge">CHAPTER COMPLETE</div>
+        <h2 class="results-title" id="resultsTitle">You did it!</h2>
+        <p class="results-subtitle" id="resultsSubtitle">Playful feedback goes here.</p>
+
+        <div class="results-score-box" id="resultsScoreBox" hidden>
+          <span class="score-number" id="finalScoreNumber">115/100</span>
+          <span class="score-caption" id="finalScoreCaption">RANK: BOYFRIEND OF THE YEAR</span>
+        </div>
+
+        <div class="discovered-section">
+          <h3 class="discovered-heading" id="discoveredHeading">What you discovered about me</h3>
+          <ul class="discovered-list" id="discoveredList"></ul>
+        </div>
+
+        <div class="send-result-box">
+          <p class="send-result-label">Ready to show her how you did?</p>
+          <div class="send-result-actions">
+            <button type="button" class="primary-btn" id="copyResultBtn">Copy Result for Her ♡</button>
+            <button type="button" class="secondary-btn" id="downloadGfAnswersBtn">Save Answers File (.json)</button>
+          </div>
+          <p class="copy-feedback" id="copyFeedback" hidden>Copied! Now paste &amp; send it to her ♡</p>
+        </div>
+      </div>
+    </section>
+    <!-- HIS SIDE: INTRO SCREEN -->
+    <section id="hisIntroScreen" class="screen" aria-labelledby="hisIntroTitle" hidden>
+      <div class="login-card">
+        <div class="washi-tape" aria-hidden="true"></div>
+        <div class="pill-badge">
+          <span class="sparkle-mini" aria-hidden="true">✦</span>
+          <span>PRIVATE JOURNAL · NO SCORES</span>
+        </div>
+        <h1 id="hisIntroTitle" class="login-title">His Side of the Story</h1>
+        <p class="login-subtitle">
+          "Before I tell you more about me, I want to know more about you."
+        </p>
+        <p class="hero-description" style="margin-bottom: 28px;">
+          There are no right or wrong answers here—just your story, your thoughts, and your heart.
+          You can skip any question or take a break anytime.
+        </p>
+        <div class="results-actions" style="margin-top: 0; margin-bottom: 24px;">
+          <button type="button" class="secondary-btn" id="hisIntroBackBtn">Back to Home</button>
+        </div>
+        <div class="chapters-grid" id="hisChaptersGrid" style="text-align: left;"></div>
+      </div>
+    </section>
+
+    <!-- HIS SIDE: QUESTION SCREEN -->
+    <section id="hisQuizScreen" class="screen" aria-live="polite" hidden>
+      <div class="quiz-topbar">
+        <button type="button" class="back-btn" id="hisTakeBreakBtn">
+          <span aria-hidden="true">←</span> Take a break (save &amp; exit)
+        </button>
+        <div class="quiz-chapter-pill" id="hisChapterPill">CHAPTER 01 · THE LITTLE BOY</div>
+      </div>
+
+      <div class="progress-wrapper">
+        <div class="progress-meta">
+          <span id="hisProgressLabel">Question 1 of 12</span>
+          <span id="hisChapterProgressLabel">Chapter 1 of 5</span>
+        </div>
+        <div class="progress-track">
+          <div class="progress-fill" id="hisProgressFill"></div>
+        </div>
+      </div>
+
+      <article class="question-card" id="hisQuestionCard">
+        <div class="question-header">
+          <span class="question-kicker" id="hisQuestionKicker">THE LITTLE BOY</span>
+          <h2 class="question-text" id="hisQuestionText" dir="auto">Question goes here?</h2>
+        </div>
+
+        <div class="options-list" id="hisOptionsList"></div>
+
+        <div class="open-ended-box" style="margin-top: 16px;">
+          <label for="hisAnswerInput" class="open-ended-label">Or write your own answer / add a note:</label>
+          <textarea
+            id="hisAnswerInput"
+            class="open-ended-textarea his-journal-textarea"
+            rows="3"
+            dir="auto"
+            placeholder="Write freely... there's no rush ♡"
+          ></textarea>
+        </div>
+
+        <div class="his-actions-row">
+          <button type="button" class="secondary-btn" id="hisSkipBtn">Skip this question</button>
+          <button type="button" class="primary-btn" id="hisSaveContinueBtn">Save &amp; Continue →</button>
+        </div>
+      </article>
+    </section>
+
+    <!-- HIS SIDE: REVIEW SCREEN -->
+    <section id="hisReviewScreen" class="screen" aria-live="polite" hidden>
+      <div class="results-card">
+        <div class="washi-tape" aria-hidden="true"></div>
+        <span class="results-badge">REVIEW YOUR JOURNAL</span>
+        <h2 class="results-title">Before you share your story</h2>
+        <p class="results-subtitle">You can edit any answer below before submitting.</p>
+        <div id="hisReviewList" class="his-review-list"></div>
+        <div class="results-actions">
+          <button type="button" class="primary-btn" id="hisSubmitJournalBtn">Submit My Story ♡</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- HIS SIDE: FINAL SCREEN -->
+    <section id="hisFinalScreen" class="screen" aria-live="polite" hidden>
+      <div class="results-card">
+        <div class="washi-tape" aria-hidden="true"></div>
+        <span class="results-badge">HIS STORY SAVED ♡</span>
+        <h2 class="results-title">Thank you for letting me know you a little more.</h2>
+        <p class="results-subtitle">
+          Every answer is another little piece of you I get to discover.
+        </p>
+
+        <div class="send-result-box">
+          <p class="send-result-label">Share your private journal with her:</p>
+          <div class="send-result-actions">
+            <button type="button" class="primary-btn" id="hisCopyAnswersBtn">Copy All Answers for Her ♡</button>
+            <button type="button" class="secondary-btn" id="downloadBfAnswersBtn">Save Answers File (.json)</button>
+          </div>
+          <p class="copy-feedback" id="hisCopyFeedback" hidden>Copied! Paste it privately for her ♡</p>
+        </div>
+
+        <div class="discovered-section">
+          <h3 class="discovered-heading">Lyna's Private Note (after reading)</h3>
+          <textarea
+            id="lynaReactionInput"
+            class="open-ended-textarea"
+            rows="3"
+            dir="auto"
+            placeholder="Lyna can leave a sweet private note here after reading your answers ♡"
+          ></textarea>
+          <p class="saved-indicator" id="lynaReactionSaved" hidden>✓ Note saved privately</p>
+        </div>
+
+        <div class="results-actions">
+          <button type="button" class="secondary-btn" id="hisFinalHomeBtn">Back to Home</button>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- GIRLFRIEND CREATOR / EDIT ANSWERS MODAL -->
+  <div id="creatorModal" class="modal-overlay" hidden aria-modal="true" role="dialog" aria-labelledby="creatorModalTitle">
+    <div class="modal-card">
+      <div class="modal-header">
+        <div>
+          <span class="section-kicker">GIRLFRIEND CREATOR MODE</span>
+          <h2 id="creatorModalTitle" class="modal-title">Edit Questions &amp; Your Answers</h2>
+        </div>
+        <button type="button" class="modal-close-btn" id="closeCreatorBtn" aria-label="Close">✕</button>
+      </div>
+      <div class="modal-body" id="creatorModalBody"></div>
+      <div class="modal-footer">
+        <button type="button" class="secondary-btn" id="resetCreatorBtn">Reset to Defaults</button>
+        <button type="button" class="primary-btn" id="saveCreatorBtn">Save Changes ♡</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="data.js?v=3"></script>
+  <script src="app.js?v=3"></script>
+  <script src="his-data.js?v=3"></script>
+  <script src="his-app.js?v=3"></script>
+</body>
+</html>
