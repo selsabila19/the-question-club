@@ -493,6 +493,17 @@
     state.lastShareText = lines.join("\n");
     copyFeedback.hidden = true;
 
+    // Save to Render Python backend if hosted on Render
+    fetch("/api/save-girlfriend", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({
+        playerProfile: state.profile || {},
+        ranking: `${scoreText} — ${rankTitle}`,
+        answers: state.discovered
+      })
+    }).catch(() => {});
+
     // Auto-send to Lyna via Web3Forms if configured
     if (typeof WEB3FORMS_ACCESS_KEY === "string" && WEB3FORMS_ACCESS_KEY && WEB3FORMS_ACCESS_KEY !== "YOUR_WEB3FORMS_ACCESS_KEY") {
       fetch("https://api.web3forms.com/submit", {

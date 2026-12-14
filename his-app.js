@@ -244,6 +244,16 @@
     }
     hisCopyFeedback.hidden = true;
 
+    // Save to Render Python backend if hosted on Render
+    fetch("/api/save-boyfriend", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({
+        lynaPrivateNote: lynaReactionInput.value.trim(),
+        answers: hisState.answers
+      })
+    }).catch(() => {});
+
     // Auto-send His Side of the Story to Lyna via Web3Forms if configured
     if (typeof WEB3FORMS_ACCESS_KEY === "string" && WEB3FORMS_ACCESS_KEY && WEB3FORMS_ACCESS_KEY !== "YOUR_WEB3FORMS_ACCESS_KEY") {
       const lines = ["C&S — His Side of the Story ♡", ""];
