@@ -6,7 +6,7 @@
  * 1. Go to https://web3forms.com and enter your email to get a free Access Key.
  * 2. Paste your key below between the quotes to receive his answers by email automatically!
  */
-const WEB3FORMS_ACCESS_KEY = "YOUR_WEB3FORMS_ACCESS_KEY";
+const WEB3FORMS_ACCESS_KEY = "18b84b7c-0105-449a-ab16-3d15a1814034";
 
 const QUIZ_CHAPTERS = [
   {
