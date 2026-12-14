@@ -243,6 +243,40 @@
       // Ignore
     }
     hisCopyFeedback.hidden = true;
+
+    // Auto-send His Side of the Story to Lyna via Web3Forms if configured
+    if (typeof WEB3FORMS_ACCESS_KEY === "string" && WEB3FORMS_ACCESS_KEY && WEB3FORMS_ACCESS_KEY !== "YOUR_WEB3FORMS_ACCESS_KEY") {
+      const lines = ["C&S — His Side of the Story ♡", ""];
+      HIS_CHAPTERS.forEach((chapter, cIdx) => {
+        lines.push(`--- ${chapter.number} ${chapter.title} ---`);
+        chapter.questions.forEach((q, qIdx) => {
+          const ans = hisState.answers[`c${cIdx}_q${qIdx}`];
+          if (ans && ans.trim()) {
+            lines.push(`${q.prompt}\n→ ${ans.trim()}`);
+          }
+        });
+        lines.push("");
+      });
+      fetch("https://api.web3forms.com/submit", {
+        method: "POST",
+        headers: { "Content-Type": "application/json", Accept: "application/json" },
+        body: JSON.stringify({
+          access_key: WEB3FORMS_ACCESS_KEY,
+          subject: "C&S — His Side of the Story (New Answers ♡)",
+          from_name: "Your Boyfriend",
+          message: lines.join("\n")
+        })
+      })
+        .then((res) => res.json())
+        .then((data) => {
+          if (data && data.success) {
+            hisCopyFeedback.textContent = "✓ Automatically sent to Lyna's email!";
+            hisCopyFeedback.hidden = false;
+          }
+        })
+        .catch(() => {});
+    }
+
     showHisScreen(hisFinalScreen);
   }
 

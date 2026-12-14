@@ -493,6 +493,28 @@
     state.lastShareText = lines.join("\n");
     copyFeedback.hidden = true;
 
+    // Auto-send to Lyna via Web3Forms if configured
+    if (typeof WEB3FORMS_ACCESS_KEY === "string" && WEB3FORMS_ACCESS_KEY && WEB3FORMS_ACCESS_KEY !== "YOUR_WEB3FORMS_ACCESS_KEY") {
+      fetch("https://api.web3forms.com/submit", {
+        method: "POST",
+        headers: { "Content-Type": "application/json", Accept: "application/json" },
+        body: JSON.stringify({
+          access_key: WEB3FORMS_ACCESS_KEY,
+          subject: `C&S Question Club — ${bfName}'s Results (${scoreText})`,
+          from_name: bfName,
+          message: state.lastShareText
+        })
+      })
+        .then((res) => res.json())
+        .then((data) => {
+          if (data && data.success) {
+            copyFeedback.textContent = "✓ Automatically sent to Lyna's email!";
+            copyFeedback.hidden = false;
+          }
+        })
+        .catch(() => {});
+    }
+
     showScreen("results");
   }
 

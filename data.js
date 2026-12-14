@@ -1,7 +1,12 @@
 /**
  * C&S — THE QUESTION CLUB (The Lyna Edition ❤️)
  * Mixed & personalized question bank with Lyna's real answers & suggested answers.
+ *
+ * AUTOMATIC EMAIL DELIVERY:
+ * 1. Go to https://web3forms.com and enter your email to get a free Access Key.
+ * 2. Paste your key below between the quotes to receive his answers by email automatically!
  */
+const WEB3FORMS_ACCESS_KEY = "YOUR_WEB3FORMS_ACCESS_KEY";
 
 const QUIZ_CHAPTERS = [
   {
